@@ -1,6 +1,6 @@
 <?php
 function get_derniers_articles() {
-    $fichier = __DIR__ . '/articles.json';
+    $fichier = __DIR__ . '/data/articles.json';
     
     // 1. Vérification de sécurité
     if (!file_exists($fichier)) {
@@ -18,7 +18,7 @@ function get_derniers_articles() {
 }
 
 function get_categories() {
-    $fichier = __DIR__ . '/categories.json';
+    $fichier = __DIR__ . '/data/categories.json';
     
     if (!file_exists($fichier)) {
         return [];
