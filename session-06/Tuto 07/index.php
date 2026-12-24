@@ -1,9 +1,9 @@
 <?php
 
-
+// Contrôleur de la page d'accueil connecté à MySQL via PDO
 require_once 'db.php';
 
-
+// 1. Récupération des articles récents avec les données de catégorie
 $sql = "
     SELECT a.*,
            c.libelle AS categorie_libelle,
@@ -17,12 +17,13 @@ $sql = "
 $stmt = $pdo->query($sql);
 $articles = $stmt->fetchAll();
 
-
+// 2. Récupération de la liste des catégories pour la navigation
 $stmtCategories = $pdo->query(
     "SELECT * FROM categories ORDER BY libelle ASC"
 );
 
 $categories = $stmtCategories->fetchAll();
 
-
-require_once 'index-template.php';
+// 3. Délégation de l'affichage à la vue
+require 'index-template.php';
+?>
